@@ -1,0 +1,3 @@
+#load and solve a simple maze
+LO"AD_M"AZE maze1.txt
+S'OL'VE

@@ -1,0 +1,98 @@
+```
+# Edge Case Testing for Maze Solver
+# This file tests numerous edge cases and error conditions
+
+# Test 1: Quotes in command names (should error)
+LO"AD_M"AZE maze1.txt
+S'OL'VE
+
+# Test 2: Empty command with just quotes
+""
+''
+
+# Test 3: Command with mixed quotes
+LOAD_MAZE "maze1.txt'
+
+# Test 4: Valid quoted filepath
+LOAD_MAZE "maze1.txt"
+
+# Test 5: Extra spaces everywhere
+   LOAD_MAZE    maze1.txt
+      PRINT_MAZE
+         SOLVE
+
+# Test 6: Unknown commands
+INVALID_COMMAND
+LOAD
+SAVE_MAZE maze1.txt
+RUN
+HELP
+
+# Test 7: Commands with no arguments when needed
+LOAD_MAZE
+
+# Test 8: Commands with too many arguments
+LOAD_MAZE maze1.txt extra argument
+SOLVE extra
+PRINT_MAZE extra argument here
+
+# Test 9: Case sensitivity tests
+load_maze maze1.txt
+LOAD_maze maze1.txt
+pRiNt_MaZe
+SoLvE
+
+# Test 10: Operations without loaded maze
+CLEAR
+SOLVE
+PRINT_PATH
+PRINT_MAZE
+
+# Test 11: Multiple solves without clearing
+LOAD_MAZE maze1.txt
+SOLVE
+SOLVE
+SOLVE
+
+# Test 12: Print path before solving
+LOAD_MAZE maze1.txt
+PRINT_PATH
+
+# Test 13: Whitespace-only lines (should be ignored)
+
+
+
+# Test 14: Comments in various formats
+# This is a comment
+#No space after hash
+  # Indented comment
+### Multiple hashes
+
+# Test 15: Load invalid files
+LOAD_MAZE nonexistent.txt
+LOAD_MAZE ""
+LOAD_MAZE "   "
+
+# Test 16: Replace maze without clearing
+LOAD_MAZE maze1.txt
+PRINT_MAZE
+LOAD_MAZE maze2.txt
+PRINT_MAZE
+
+# Test 17: Multiple clears
+CLEAR
+CLEAR
+CLEAR
+
+# Test 18: Solve after clear
+LOAD_MAZE maze1.txt
+SOLVE
+CLEAR
+SOLVE
+
+# Test 19: Commands after QUIT (should be ignored)
+LOAD_MAZE maze1.txt
+QUIT
+SOLVE
+PRINT_MAZE
+```
