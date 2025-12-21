@@ -1,131 +1,149 @@
-```
-# Comprehensive Test Suite for Maze Solver
-# Tests all functionality and edge cases
+# =========================================================
+# 1. Commands when NO maze is loaded
+# =========================================================
 
-# ========== QUOTE HANDLING TESTS ==========
-# Test quotes in command names (should error)
-LO"AD_M"AZE maze1.txt
-S'OL'VE
-PR"INT"_MAZE
-
-# Test valid quoted arguments
-LOAD_MAZE "maze1.txt"
+# Expect: ERROR: NO_MAZE
 PRINT_MAZE
-CLEAR
 
-# Test mixed quotes (unclosed)
-LOAD_MAZE "maze1.txt'
+# Expect: ERROR: NO_MAZE
+SOLVE
 
-# ========== BASIC FUNCTIONALITY ==========
-# Load and solve simple maze
+# Expect: ERROR: NO_MAZE
+PRINT_PATH
+
+
+# =========================================================
+# 2. LOAD_MAZE with missing file
+# =========================================================
+
+# Expect: ERROR: INVALID_MAZE
+LOAD_MAZE does_not_exist.txt
+
+# Expect: ERROR: NO_MAZE
+PRINT_MAZE
+
+
+# =========================================================
+# 3. LOAD_MAZE with INVALID maze file (malformed)
+# =========================================================
+
+# Expect: ERROR: INVALID_MAZE
+LOAD_MAZE invalid_maze.txt
+
+# Expect: ERROR: NO_MAZE
+PRINT_MAZE
+
+# Expect: ERROR: NO_MAZE
+SOLVE
+
+# Expect: ERROR: NO_MAZE
+PRINT_PATH
+
+
+# =========================================================
+# 4. LOAD valid solvable maze (maze1.txt)
+# =========================================================
+
+# Expect:
+# MAZE_LOADED rows=5 cols=7
 LOAD_MAZE maze1.txt
-PRINT_MAZE
-SOLVE
-PRINT_PATH
 
-# ========== MAZE REPLACEMENT ==========
-# Load different maze without clearing
-LOAD_MAZE maze2.txt
-SOLVE
-PRINT_PATH
-
-# ========== CLEAR OPERATIONS ==========
-CLEAR
-PRINT_MAZE
-SOLVE
-PRINT_PATH
-
-# Multiple clears
-CLEAR
-CLEAR
-
-# ========== INVALID FILE TESTS ==========
-LOAD_MAZE nonexistent.txt
-LOAD_MAZE ""
-LOAD_MAZE maze_no_start.txt
-LOAD_MAZE maze_no_goal.txt
-LOAD_MAZE maze_wrong_dimensions.txt
-LOAD_MAZE maze_invalid_char.txt
-
-# ========== EDGE CASE MAZES ==========
-# Minimal maze
-LOAD_MAZE maze_minimal.txt
-SOLVE
-PRINT_PATH
-
-# Adjacent S and G
-LOAD_MAZE maze_adjacent_sg.txt
-SOLVE
-PRINT_PATH
-
-# Unsolvable maze
-LOAD_MAZE maze_all_walls.txt
-SOLVE
-PRINT_PATH
-
-# ========== COMMAND VARIATIONS ==========
-# Case insensitivity
-load_maze maze1.txt
-SOLVE
-print_path
-
-# Extra whitespace
-   LOAD_MAZE   maze1.txt
-      SOLVE
-         PRINT_PATH
-
-# Commands with extra arguments (should work, ignoring extras)
-PRINT_MAZE extra argument
-SOLVE also extra
-PRINT_PATH and more
-
-# ========== ERROR CONDITIONS ==========
-# Unknown commands
-INVALID_COMMAND
-SAVE_MAZE maze1.txt
-HELP
-
-# Missing arguments
-LOAD_MAZE
-
-# Operations before loading maze
-CLEAR
-SOLVE
-PRINT_PATH
+# Expect: MAZE printed
 PRINT_MAZE
 
-# ========== PATH OPERATIONS ==========
-LOAD_MAZE maze1.txt
-# Print path before solving
-PRINT_PATH
-# Solve then print
-SOLVE
-PRINT_PATH
-# Multiple prints
-PRINT_PATH
-PRINT_PATH
 
-# ========== MULTIPLE SOLVES ==========
-SOLVE
-SOLVE
-SOLVE
+# =========================================================
+# 5. PRINT_PATH before SOLVE
+# =========================================================
 
-# ========== COMPLEX MAZE ==========
-LOAD_MAZE maze3.txt
-SOLVE
+# Expect:
+# PATH
+# NO_PATH
 PRINT_PATH
 
-# ========== COMMENTS AND WHITESPACE ==========
-# This is a comment
-#No space comment
-   # Indented comment
+
+# =========================================================
+# 6. SOLVE solvable maze + PRINT_PATH
+# =========================================================
+
+# Expect:
+# SOLVED
+# -> length=4
+SOLVE
+
+# Expect: printed coordinate path
+PRINT_PATH
 
 
+# =========================================================
+# 7. LOAD valid UNSOLVABLE maze
+# =========================================================
 
-# ========== QUIT TEST ==========
-LOAD_MAZE maze1.txt
+# Expect:
+# MAZE_LOADED rows=4 cols=4
+LOAD_MAZE unsolvable_maze.txt
+
+# Expect: prints the maze
+PRINT_MAZE
+
+# Expect:
+# UNSOLVABLE
+SOLVE
+
+# Expect:
+# PATH
+# NO_PATH
+PRINT_PATH
+
+
+# =========================================================
+# 8. UNKNOWN_COMMAND tests
+# =========================================================
+
+# Expect: ERROR: UNKNOWN_COMMAND
+FOO
+
+# Expect: ERROR: UNKNOWN_COMMAND
+THIS_IS_NOT_VALID
+
+
+# =========================================================
+# 9. MALFORMED quotes (unclosed)
+# =========================================================
+
+# Expect: ERROR: MALFORMED_COMMAND
+LOAD_MAZE "maze1.txt
+
+# Expect: still using last successfully loaded maze (unsolvable_maze.txt)
+SOLVE
+
+# Expect:
+# PATH
+# NO_PATH
+PRINT_PATH
+
+
+# =========================================================
+# 10. CLEAR and post-clear behavior
+# =========================================================
+
+# Expect: CLEARED
+CLEAR
+
+# Expect: ERROR: NO_MAZE
+PRINT_MAZE
+
+# Expect: ERROR: NO_MAZE
+PRINT_PATH
+
+
+# =========================================================
+# 11. QUIT — must stop processing here
+# =========================================================
+
 QUIT
-# These should not execute
+
+# These must NOT run:
+LOAD_MAZE maze1.txt
 SOLVE
-PRINT_MAZE
-```
+PRINT_PATH

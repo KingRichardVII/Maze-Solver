@@ -1,3 +1,8 @@
 #load and solve a simple maze
-LO"AD_M"AZE maze1.txt
-S'OL'VE
+LOAD_MAZE maze1.txt
+PRINT_MAZE
+SOLVE
+PRINT_PATH
+CLEAR
+PRINT_MAZE
+QUIT

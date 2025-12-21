@@ -1,0 +1,46 @@
+(.venv) PS C:\Users\King Richard III\PycharmProjects\Maze Solver> python main.py comprehensive_test.txt
+ERROR: NO_MAZE
+ERROR: NO_MAZE
+ERROR: NO_MAZE
+ERROR: INVALID_MAZE
+ERROR: NO_MAZE
+ERROR: INVALID_MAZE
+ERROR: NO_MAZE
+ERROR: NO_MAZE
+ERROR: NO_MAZE
+MAZE_LOADED rows=5 cols=7
+MAZE
+#######
+#S...G#
+#.###.#
+#.....#
+#######
+PATH
+NO_PATH
+SOLVED
+-> length=4
+PATH
+-> (1,1)
+-> (1,2)
+-> (1,3)
+-> (1,4)
+-> (1,5)
+MAZE_LOADED rows=4 cols=4
+MAZE
+####
+#S##
+###G
+####
+UNSOLVABLE
+PATH
+NO_PATH
+ERROR: UNKNOWN_COMMAND
+ERROR: UNKNOWN_COMMAND
+ERROR: MALFORMED_COMMAND
+UNSOLVABLE
+PATH
+NO_PATH
+CLEARED
+ERROR: NO_MAZE
+ERROR: NO_MAZE
+(.venv) PS C:\Users\King Richard III\PycharmProjects\Maze Solver>

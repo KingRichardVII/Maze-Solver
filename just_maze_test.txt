@@ -1,0 +1,7 @@
+# Just test loading maze1.txt
+PRINT_MAZE
+LOAD_MAZE maze1.txt
+PRINT_MAZE
+SOLVE
+PRINT_PATH
+QUIT

@@ -1,5 +1,13 @@
-import sys
+"""
+Richard Phan
+Comp 282 - Project 4: Maze Solver
+Date: 12/10/25
 
+Program Description:
+See README.md file
+
+"""
+import sys
 
 # Custom Queue implementation w/ circular arr
 class Queue:
@@ -286,7 +294,7 @@ class MazeSolver:
         self.path = None
         self.path_exists = False
 
-#handle test case 14, with "" or ' in input commands
+
 def parse_command_line(line):
     tokens = []
     current_token = ""
@@ -354,22 +362,22 @@ def process_commands(commands_file):
         if not line or line.startswith('#'):
             continue
 
-        #Handle test case 14: quotations in input commands
+        #Handle Test Case 14: " or ' in input commands
         first_space = line.find(' ')
         if first_space == -1:
-            raw_cmd = line
+            raw_cmd = line   # whole line is the command
         else:
             raw_cmd = line[:first_space]
 
-        # If the raw command name contains quotes, it's invalid.
         if '"' in raw_cmd or "'" in raw_cmd:
             print("ERROR: INVALID_COMMAND")
-            return  # ends program. " and ' not allowed in commands
+            return  # end program and output error message
+
 
         # Parse command and arguments with quote handling
         tokens = parse_command_line(line)
 
-        # Check for malformed quotes (unclosed)
+        # Check for malformed (unclosed) quotes
         if tokens is None:
             print("ERROR: MALFORMED_COMMAND")
             continue
@@ -380,15 +388,14 @@ def process_commands(commands_file):
         # Extract command (case-insensitive)
         command = tokens[0].upper()
 
+        #command handling
         if command == "LOAD_MAZE":
             if len(tokens) < 2:
                 print("ERROR: INVALID_MAZE")
             elif len(tokens) > 2:
-                # Too many arguments
                 print("ERROR: INVALID_MAZE")
             else:
                 filepath = tokens[1]
-                # Filepath should not be empty
                 if not filepath or filepath.isspace():
                     print("ERROR: INVALID_MAZE")
                 else:
@@ -398,7 +405,6 @@ def process_commands(commands_file):
                         solver.clear_without_message()
 
         elif command == "PRINT_MAZE":
-            # Extra arguments are ignored per your current policy
             solver.print_maze()
 
         elif command == "SOLVE":
@@ -414,7 +420,6 @@ def process_commands(commands_file):
             break
 
         else:
-            # Unknown command
             print("ERROR: UNKNOWN_COMMAND")
 
 
